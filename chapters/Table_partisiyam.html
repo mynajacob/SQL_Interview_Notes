@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SQL Table Partitioning</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Arial,Helvetica,sans-serif;
+    background:#f4f6f9;
+    padding:30px;
+}
+
+.container{
+    max-width:1000px;
+    margin:auto;
+    background:#fff;
+    padding:30px;
+    border-radius:10px;
+    box-shadow:0 0 12px rgba(0,0,0,.15);
+}
+
+h1{
+    text-align:center;
+    color:#0d47a1;
+    border-bottom:3px solid #0d47a1;
+    padding-bottom:10px;
+    margin-bottom:30px;
+}
+
+h2{
+    color:#1565c0;
+    margin-top:35px;
+    margin-bottom:10px;
+}
+
+h3{
+    color:#2e7d32;
+    margin-top:20px;
+}
+
+.answer{
+    background:#e8f5e9;
+    border-left:5px solid #2e7d32;
+    padding:15px;
+    line-height:1.8;
+    margin-top:10px;
+}
+
+.query{
+    background:#263238;
+    color:#fff;
+    padding:15px;
+    border-radius:5px;
+    margin-top:15px;
+    font-family:Consolas,monospace;
+    white-space:pre-wrap;
+}
+
+.output{
+    background:#fff8e1;
+    border-left:5px solid #ff9800;
+    padding:15px;
+    margin-top:15px;
+    font-family:Consolas,monospace;
+    white-space:pre-wrap;
+}
+
+.summary{
+    background:#e3f2fd;
+    border-left:5px solid #1976d2;
+    padding:18px;
+    margin-top:20px;
+    line-height:1.8;
+}
+
+.remember{
+    background:#ede7f6;
+    border-left:5px solid #673ab7;
+    padding:18px;
+    margin-top:20px;
+    line-height:1.8;
+}
+
+.interview{
+    background:#f3e5f5;
+    border-left:5px solid #8e24aa;
+    padding:18px;
+    margin-top:20px;
+    line-height:1.8;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:15px;
+}
+
+table,th,td{
+    border:1px solid #999;
+}
+
+th{
+    background:#1976d2;
+    color:#fff;
+    padding:10px;
+}
+
+td{
+    padding:10px;
+}
+
+ul,ol{
+    margin-left:25px;
+    margin-top:15px;
+    line-height:1.8;
+}
+
+hr{
+    margin:35px 0;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>SQL TABLE PARTITIONING</h1>
+
+<h2>Question 1: What is Table Partitioning?</h2>
+
+<div class="answer">
+
+<b>Answer</b><br><br>
+
+Table Partitioning na periya table-ah chinna chinna logical parts-ah divide panna use pannuvom.
+Data oru table-la dhaan irukkum.
+Aana internally multiple partitions-la store aagum.
+Performance improve panna, maintenance easy panna Table Partitioning use pannuvom.
+
+</div>
+
+<div class="query">
+CREATE TABLE employees
+(
+ emp_id NUMBER,
+ emp_name VARCHAR2(50),
+ joining_date DATE
+)
+PARTITION BY RANGE(joining_date)
+(
+ PARTITION p2023 VALUES LESS THAN (DATE '2024-01-01'),
+ PARTITION p2024 VALUES LESS THAN (DATE '2025-01-01')
+);
+</div>
+
+<div class="output">
+Output
+
+Table Created.
+</div>
+
+<h3>Types of Table Partitioning</h3>
+
+<ul>
+<li>Range Partitioning</li>
+<li>List Partitioning</li>
+<li>Hash Partitioning</li>
+<li>Composite Partitioning</li>
+</ul>
+
+<hr>
+
+<h2>Question 2: What is Range Partitioning?</h2>
+
+<div class="answer">
+
+Range Partitioning na column values range base panni data partition pannuvom.
+Mostly Date columns-ku use pannuvom.
+
+</div>
+
+<div class="query">
+CREATE TABLE sales
+(
+ sale_id NUMBER,
+ sale_date DATE
+)
+PARTITION BY RANGE(sale_date)
+(
+ PARTITION p2023 VALUES LESS THAN (DATE '2024-01-01'),
+ PARTITION p2024 VALUES LESS THAN (DATE '2025-01-01')
+);
+</div>
+
+<div class="output">
+Output
+
+Table Created.
+</div>
+
+<table>
+
+<tr>
+<th>Sale Date</th>
+<th>Partition</th>
+</tr>
+
+<tr>
+<td>10-JUN-2023</td>
+<td>P2023</td>
+</tr>
+
+<tr>
+<td>15-MAR-2024</td>
+<td>P2024</td>
+</tr>
+
+</table>
+
+<hr>
+
+<h2>Question 3: What is List Partitioning?</h2>
+
+<div class="answer">
+
+List Partitioning na specific values base panni partition create pannuvom.
+
+</div>
+
+<div class="query">
+CREATE TABLE employees
+(
+ emp_id NUMBER,
+ state VARCHAR2(20)
+)
+PARTITION BY LIST(state)
+(
+ PARTITION south VALUES ('TN','KL','AP'),
+ PARTITION north VALUES ('DL','PB','HR')
+);
+</div>
+
+<div class="output">
+Output
+
+Table Created.
+</div>
+
+<table>
+
+<tr>
+<th>STATE</th>
+<th>PARTITION</th>
+</tr>
+
+<tr>
+<td>TN</td>
+<td>SOUTH</td>
+</tr>
+
+<tr>
+<td>KL</td>
+<td>SOUTH</td>
+</tr>
+
+<tr>
+<td>DL</td>
+<td>NORTH</td>
+</tr>
+
+</table>
+
+<hr>
+
+<h2>Question 4: What is Hash Partitioning?</h2>
+
+<div class="answer">
+
+Hash Partitioning na Oracle hash algorithm use panni data equal-ah distribute pannum.
+Even data distribution-ku use pannuvom.
+
+</div>
+
+<div class="query">
+CREATE TABLE employees
+(
+ emp_id NUMBER,
+ emp_name VARCHAR2(30)
+)
+PARTITION BY HASH(emp_id)
+PARTITIONS 4;
+</div>
+
+<div class="output">
+Output
+
+Table Created.
+</div>
+
+<table>
+
+<tr>
+<th>EMP_ID</th>
+<th>PARTITION</th>
+</tr>
+
+<tr>
+<td>101</td>
+<td>P1</td>
+</tr>
+
+<tr>
+<td>102</td>
+<td>P3</td>
+</tr>
+
+<tr>
+<td>103</td>
+<td>P2</td>
+</tr>
+
+<tr>
+<td>104</td>
+<td>P4</td>
+</tr>
+
+</table>
+
+<hr>
+
+<h2>Question 5: What is Composite Partitioning?</h2>
+
+<div class="answer">
+
+Composite Partitioning na rendu partition methods combine pannuvom.
+Example: Range + Hash, Range + List.
+
+</div>
+
+<div class="query">
+CREATE TABLE sales
+(
+ sale_id NUMBER,
+ sale_date DATE,
+ state VARCHAR2(20)
+)
+PARTITION BY RANGE(sale_date)
+SUBPARTITION BY LIST(state)
+(
+ PARTITION p2024 VALUES LESS THAN (DATE '2025-01-01')
+ (
+  SUBPARTITION south VALUES ('TN','KL'),
+  SUBPARTITION north VALUES ('DL','PB')
+ )
+);
+</div>
+
+<div class="output">
+Output
+
+Table Created.
+</div>
+
+<hr>
+
+<h2>Question 6: What are the Advantages of Table Partitioning?</h2>
+
+<div class="summary">
+
+<ol>
+<li>Query Performance improve pannum.</li>
+<li>Large tables easy-ah manage pannalam.</li>
+<li>Backup &amp; Recovery fast-ah pannalam.</li>
+<li>Maintenance easy aagum.</li>
+<li>Partition-wise operations perform panna mudiyum.</li>
+</ol>
+
+</div>
+
+<hr>
+
+<h2>Easy Remember</h2>
+
+<div class="remember">
+
+<b>Range Partition</b><br>
+Range Values (Date)
+
+<br><br>
+
+<b>List Partition</b><br>
+Specific Values
+
+<br><br>
+
+<b>Hash Partition</b><br>
+Equal Distribution
+
+<br><br>
+
+<b>Composite Partition</b><br>
+Combination of Two Partition Types
+
+</div>
+
+<hr>
+
+<h2>Interview One-Line Answer</h2>
+
+<div class="interview">
+
+Table Partitioning na periya table-ah chinna logical partitions-ah divide panna use pannuvom.
+Performance improve panna, maintenance easy panna use pannuvom.
+
+<br><br>
+
+<b>Types:</b>
+<ul>
+<li>Range Partitioning</li>
+<li>List Partitioning</li>
+<li>Hash Partitioning</li>
+<li>Composite Partitioning</li>
+</ul>
+
+</div>
+
+</div>
+
+</body>
+</html>

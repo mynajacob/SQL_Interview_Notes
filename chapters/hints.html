@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SQL Hints</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Arial, Helvetica, sans-serif;
+    background:#f4f6f9;
+    padding:30px;
+}
+
+.container{
+    max-width:1000px;
+    margin:auto;
+    background:#ffffff;
+    padding:30px;
+    border-radius:10px;
+    box-shadow:0 0 12px rgba(0,0,0,.15);
+}
+
+h1{
+    text-align:center;
+    color:#0d47a1;
+    border-bottom:3px solid #0d47a1;
+    padding-bottom:10px;
+    margin-bottom:30px;
+}
+
+h2{
+    color:#1565c0;
+    margin-top:35px;
+    margin-bottom:10px;
+}
+
+h3{
+    color:#2e7d32;
+    margin-top:20px;
+}
+
+.answer{
+    background:#e8f5e9;
+    border-left:5px solid #2e7d32;
+    padding:15px;
+    line-height:1.8;
+    margin-top:10px;
+}
+
+.query{
+    background:#263238;
+    color:#ffffff;
+    padding:15px;
+    border-radius:5px;
+    margin-top:15px;
+    font-family:Consolas, monospace;
+    white-space:pre-wrap;
+}
+
+.output{
+    background:#fff8e1;
+    border-left:5px solid #ff9800;
+    padding:15px;
+    margin-top:15px;
+    font-family:Consolas, monospace;
+    white-space:pre-wrap;
+}
+
+.summary{
+    background:#e3f2fd;
+    border-left:5px solid #1976d2;
+    padding:18px;
+    margin-top:20px;
+    line-height:1.8;
+}
+
+.remember{
+    background:#ede7f6;
+    border-left:5px solid #673ab7;
+    padding:18px;
+    margin-top:20px;
+    line-height:1.8;
+}
+
+.interview{
+    background:#f3e5f5;
+    border-left:5px solid #8e24aa;
+    padding:18px;
+    margin-top:20px;
+    line-height:1.8;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:15px;
+}
+
+table,th,td{
+    border:1px solid #999;
+}
+
+th{
+    background:#1976d2;
+    color:white;
+    padding:10px;
+}
+
+td{
+    padding:10px;
+}
+
+ul,ol{
+    margin-left:25px;
+    margin-top:15px;
+    line-height:1.8;
+}
+
+hr{
+    margin:35px 0;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>SQL HINTS</h1>
+
+<h2>Question 1: What is a Hint?</h2>
+
+<div class="answer">
+
+<b>Answer</b><br><br>
+
+Hint na Oracle Optimizer-ku instruction kudukka use pannuvom.
+Query execution plan improve panna use pannuvom.
+
+</div>
+
+<div class="query">
+Syntax
+
+SELECT /*+ Hint_Name */ *
+FROM table_name;
+</div>
+
+<h3>Common Hints</h3>
+
+<ul>
+<li>INDEX</li>
+<li>FULL</li>
+<li>PARALLEL</li>
+<li>LEADING</li>
+<li>USE_NL</li>
+</ul>
+
+<hr>
+
+<h2>Question 2: What is INDEX Hint?</h2>
+
+<div class="answer">
+
+INDEX Hint na Oracle-ku particular index use panna solluvom.
+
+</div>
+
+<div class="query">
+SELECT /*+ INDEX(employees emp_idx) */
+*
+FROM employees
+WHERE emp_name='Ram';
+</div>
+
+<div class="output">
+Employee Record Displayed.
+</div>
+
+<hr>
+
+<h2>Question 3: What is FULL Hint?</h2>
+
+<div class="answer">
+
+FULL Hint na Full Table Scan panna force pannum.
+
+</div>
+
+<div class="query">
+SELECT /*+ FULL(employees) */
+*
+FROM employees;
+</div>
+
+<div class="output">
+All Employee Records Displayed.
+</div>
+
+<hr>
+
+<h2>Question 4: What is PARALLEL Hint?</h2>
+
+<div class="answer">
+
+PARALLEL Hint na multiple processors use panni query execute pannum.
+
+</div>
+
+<div class="query">
+SELECT /*+ PARALLEL(employees,4) */
+*
+FROM employees;
+</div>
+
+<div class="output">
+Employee Records Displayed.
+</div>
+
+<hr>
+
+<h2>Question 5: What is LEADING Hint?</h2>
+
+<div class="answer">
+
+LEADING Hint na join execution order define pannum.
+
+</div>
+
+<div class="query">
+SELECT /*+ LEADING(e d) */
+*
+FROM employees e,
+departments d
+WHERE e.department_id=d.department_id;
+</div>
+
+<div class="output">
+Employee Records Displayed.
+</div>
+
+<hr>
+
+<h2>Question 6: What is USE_NL Hint?</h2>
+
+<div class="answer">
+
+USE_NL Hint na Nested Loop Join use panna force pannum.
+
+</div>
+
+<div class="query">
+SELECT /*+ USE_NL(d) */
+*
+FROM employees e,
+departments d
+WHERE e.department_id=d.department_id;
+</div>
+
+<div class="output">
+Employee Records Displayed.
+</div>
+
+<hr>
+
+<h2>Easy Remember</h2>
+
+<div class="remember">
+
+<b>INDEX</b><br>
+Use Specific Index
+
+<br><br>
+
+<b>FULL</b><br>
+Full Table Scan
+
+<br><br>
+
+<b>PARALLEL</b><br>
+Multiple Processors
+
+<br><br>
+
+<b>LEADING</b><br>
+Join Order
+
+<br><br>
+
+<b>USE_NL</b><br>
+Nested Loop Join
+
+</div>
+
+<hr>
+
+<h2>Interview One-Line Answer</h2>
+
+<div class="interview">
+
+Hints na Oracle Optimizer-ku execution plan improve panna instructions kudukka use pannuvom.
+
+</div>
+
+</div>
+
+</body>
+</html>

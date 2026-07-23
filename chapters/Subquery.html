@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SQL Subquery</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Arial, Helvetica, sans-serif;
+    background:#f4f6f9;
+    padding:30px;
+}
+
+.container{
+    max-width:950px;
+    margin:auto;
+    background:#ffffff;
+    padding:30px;
+    border-radius:10px;
+    box-shadow:0 0 12px rgba(0,0,0,0.15);
+}
+
+h1{
+    text-align:center;
+    color:#0d47a1;
+    border-bottom:3px solid #0d47a1;
+    padding-bottom:10px;
+    margin-bottom:30px;
+}
+
+h2{
+    color:#1565c0;
+    margin-top:35px;
+    margin-bottom:10px;
+}
+
+h3{
+    color:#2e7d32;
+    margin-top:20px;
+}
+
+.answer{
+    background:#e8f5e9;
+    border-left:5px solid #2e7d32;
+    padding:15px;
+    line-height:1.7;
+    margin-top:10px;
+}
+
+.query{
+    background:#263238;
+    color:#ffffff;
+    padding:15px;
+    border-radius:5px;
+    margin-top:15px;
+    font-family:Consolas, monospace;
+    white-space:pre-wrap;
+}
+
+.output{
+    background:#fff8e1;
+    border-left:5px solid #ff9800;
+    padding:15px;
+    margin-top:15px;
+    font-family:Consolas, monospace;
+    white-space:pre-wrap;
+}
+
+.summary{
+    background:#e3f2fd;
+    border-left:5px solid #1976d2;
+    padding:18px;
+    margin-top:20px;
+    line-height:1.8;
+}
+
+.remember{
+    background:#ede7f6;
+    border-left:5px solid #673ab7;
+    padding:18px;
+    margin-top:20px;
+    line-height:1.8;
+}
+
+.interview{
+    background:#f3e5f5;
+    border-left:5px solid #8e24aa;
+    padding:18px;
+    margin-top:20px;
+    line-height:1.8;
+}
+
+ul{
+    margin-left:25px;
+    margin-top:15px;
+    line-height:1.8;
+}
+
+hr{
+    margin:35px 0;
+}
+
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+<h1>SQL SUBQUERY</h1>
+
+<h2>Question 1: What is a Subquery?</h2>
+
+<div class="answer">
+<b>Answer</b><br><br>
+
+Subquery na oru SQL Query-kulla inoru SQL Query ezhuthuradhu.
+Inner Query first execute aagum.
+Adhoda result Outer Query-ku input-ah pogum.
+Idha <b>Nested Query</b> nuvum solluvanga.
+
+</div>
+
+<div class="query">
+SELECT employee_name
+FROM employees
+WHERE salary >
+(
+SELECT AVG(salary)
+FROM employees
+);
+</div>
+
+<div class="output">
+Output
+
+EMPLOYEE_NAME
+-------------
+Ram
+John
+David
+</div>
+
+<h3>Types of Subqueries</h3>
+
+<ul>
+<li>Single Row Subquery</li>
+<li>Multiple Row Subquery</li>
+<li>Multiple Column Subquery</li>
+<li>Correlated Subquery</li>
+<li>Nested Subquery</li>
+</ul>
+
+<hr>
+
+<h2>Question 2: What is a Single Row Subquery?</h2>
+
+<div class="answer">
+<b>Answer</b><br><br>
+
+Single Row Subquery na Inner Query oru row mattum return pannum.
+Idha <b>=, >, <, >=, <=</b> operators-oda use pannuvom.
+
+</div>
+
+<div class="query">
+SELECT employee_name
+FROM employees
+WHERE salary >
+(
+SELECT AVG(salary)
+FROM employees
+);
+</div>
+
+<div class="output">
+Output
+
+EMPLOYEE_NAME
+-------------
+Ram
+John
+</div>
+
+<hr>
+
+<h2>Question 3: What is a Multiple Row Subquery?</h2>
+
+<div class="answer">
+<b>Answer</b><br><br>
+
+Multiple Row Subquery na Inner Query multiple rows return pannum.
+Idha <b>IN, ANY, ALL</b> operators-oda use pannuvom.
+
+</div>
+
+<div class="query">
+SELECT employee_name
+FROM employees
+WHERE department_id IN
+(
+SELECT department_id
+FROM departments
+WHERE location_id = 1700
+);
+</div>
+
+<div class="output">
+Output
+
+EMPLOYEE_NAME
+-------------
+Ram
+John
+David
+</div>
+
+<hr>
+
+<h2>Question 4: What is a Multiple Column Subquery?</h2>
+
+<div class="answer">
+<b>Answer</b><br><br>
+
+Multiple Column Subquery na Inner Query multiple columns return pannum.
+Outer Query-la multiple columns compare pannuvom.
+
+</div>
+
+<div class="query">
+SELECT employee_name,
+       department_id,
+       salary
+FROM employees
+WHERE (department_id, salary) IN
+(
+SELECT department_id,
+       MAX(salary)
+FROM employees
+GROUP BY department_id
+);
+</div>
+
+<div class="output">
+Output
+
+EMPLOYEE_NAME   DEPARTMENT_ID   SALARY
+-------------   -------------   ------
+Ram             10              50000
+John            20              60000
+</div>
+
+<hr>
+
+<h2>Question 5: What is a Correlated Subquery?</h2>
+
+<div class="answer">
+<b>Answer</b><br><br>
+
+Correlated Subquery na Outer Query execute aagura ovvoru row-kum Inner Query execute aagum.
+Outer Query value-ah Inner Query use pannum.
+
+</div>
+
+<div class="query">
+SELECT employee_name,
+       salary
+FROM employees e
+WHERE salary >
+(
+SELECT AVG(salary)
+FROM employees
+WHERE department_id = e.department_id
+);
+</div>
+
+<div class="output">
+Output
+
+EMPLOYEE_NAME   SALARY
+-------------   ------
+Ram             60000
+John            55000
+</div>
+
+<hr>
+
+<h2>Question 6: What is a Nested Subquery?</h2>
+
+<div class="answer">
+<b>Answer</b><br><br>
+
+Nested Subquery na Subquery-kulla inoru Subquery irukkum.
+Multiple level Query execute pannalam.
+
+</div>
+
+<div class="query">
+SELECT employee_name
+FROM employees
+WHERE department_id =
+(
+SELECT department_id
+FROM departments
+WHERE location_id =
+(
+SELECT location_id
+FROM locations
+WHERE city = 'Chennai'
+)
+);
+</div>
+
+<div class="output">
+Output
+
+EMPLOYEE_NAME
+-------------
+Ram
+John
+</div>
+
+<hr>
+
+<h2>Summary</h2>
+
+<div class="summary">
+
+<b>There are 5 Types of Subqueries:</b>
+
+<ul>
+<li>Single Row Subquery</li>
+<li>Multiple Row Subquery</li>
+<li>Multiple Column Subquery</li>
+<li>Correlated Subquery</li>
+<li>Nested Subquery</li>
+</ul>
+
+</div>
+
+<hr>
+
+<h2>Easy Remember</h2>
+
+<div class="remember">
+
+<b>Single Row</b><br>
+One Row Return
+
+<br><br>
+
+<b>Multiple Row</b><br>
+Many Rows Return
+
+<br><br>
+
+<b>Multiple Column</b><br>
+Many Columns Return
+
+<br><br>
+
+<b>Correlated</b><br>
+Outer Query value use pannum.<br>
+Ovvoru row-kum execute aagum.
+
+<br><br>
+
+<b>Nested</b><br>
+Subquery-kulla Subquery.
+
+</div>
+
+<hr>
+
+<h2>Interview One-Line Answer</h2>
+
+<div class="interview">
+
+Subquery na oru SQL Query-kulla inoru SQL Query use pannuradhu.
+Inner Query first execute aagi adhoda result Outer Query-ku pass aagum.
+
+</div>
+
+</div>
+
+</body>
+</html>

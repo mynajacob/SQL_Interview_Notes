@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SQL Constraints</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Arial, Helvetica, sans-serif;
+    background:#f4f6f9;
+    padding:30px;
+}
+
+.container{
+    max-width:950px;
+    margin:auto;
+    background:#ffffff;
+    padding:30px;
+    border-radius:10px;
+    box-shadow:0 0 12px rgba(0,0,0,.15);
+}
+
+h1{
+    text-align:center;
+    color:#0d47a1;
+    border-bottom:3px solid #0d47a1;
+    padding-bottom:10px;
+    margin-bottom:30px;
+}
+
+h2{
+    color:#1565c0;
+    margin-top:35px;
+    margin-bottom:10px;
+}
+
+h3{
+    color:#2e7d32;
+    margin-top:20px;
+}
+
+.answer{
+    background:#e8f5e9;
+    border-left:5px solid #2e7d32;
+    padding:15px;
+    line-height:1.8;
+    margin-top:10px;
+}
+
+.query{
+    background:#263238;
+    color:#ffffff;
+    padding:15px;
+    border-radius:5px;
+    margin-top:15px;
+    font-family:Consolas, monospace;
+    white-space:pre-wrap;
+}
+
+.output{
+    background:#fff8e1;
+    border-left:5px solid #ff9800;
+    padding:15px;
+    margin-top:15px;
+    font-family:Consolas, monospace;
+    white-space:pre-wrap;
+}
+
+.summary{
+    background:#e3f2fd;
+    border-left:5px solid #1976d2;
+    padding:18px;
+    margin-top:20px;
+    line-height:1.8;
+}
+
+.remember{
+    background:#ede7f6;
+    border-left:5px solid #673ab7;
+    padding:18px;
+    margin-top:20px;
+    line-height:1.8;
+}
+
+.interview{
+    background:#f3e5f5;
+    border-left:5px solid #8e24aa;
+    padding:18px;
+    margin-top:20px;
+    line-height:1.8;
+}
+
+ul{
+    margin-left:25px;
+    margin-top:15px;
+    line-height:1.8;
+}
+
+ol{
+    margin-left:25px;
+    margin-top:15px;
+    line-height:1.8;
+}
+
+hr{
+    margin:35px 0;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>SQL CONSTRAINTS</h1>
+
+<h2>Question 1: What is a Constraint?</h2>
+
+<div class="answer">
+<b>Answer</b><br><br>
+
+Constraint na table-la data accuracy, validity, consistency maintain panna use pannuvom.
+Invalid data insert, update panna prevent pannum.
+Database integrity maintain panna Constraints use pannuvom.
+
+</div>
+
+<h3>Types of Constraints</h3>
+
+<ul>
+<li>NOT NULL</li>
+<li>UNIQUE</li>
+<li>PRIMARY KEY</li>
+<li>FOREIGN KEY</li>
+<li>CHECK</li>
+<li>DEFAULT</li>
+</ul>
+
+<hr>
+
+<h2>Question 2: What is NOT NULL Constraint?</h2>
+
+<div class="answer">
+<b>Answer</b><br><br>
+
+NOT NULL Constraint na column-la NULL value allow pannadhu.
+Mandatory value kudukkanum.
+
+</div>
+
+<div class="query">
+CREATE TABLE employees
+(
+ emp_id NUMBER,
+ emp_name VARCHAR2(50) NOT NULL
+);
+</div>
+
+<div class="output">
+Output
+
+Table Created.
+</div>
+
+<hr>
+
+<h2>Question 3: What is UNIQUE Constraint?</h2>
+
+<div class="answer">
+<b>Answer</b><br><br>
+
+UNIQUE Constraint na duplicate values allow pannadhu.
+Aana oru NULL value allow pannum.
+
+</div>
+
+<div class="query">
+CREATE TABLE employees
+(
+ email VARCHAR2(100) UNIQUE
+);
+</div>
+
+<div class="output">
+Output
+
+Table Created.
+</div>
+
+<hr>
+
+<h2>Question 4: What is PRIMARY KEY Constraint?</h2>
+
+<div class="answer">
+<b>Answer</b><br><br>
+
+PRIMARY KEY Constraint na table-la ovvoru record-ah uniquely identify pannum.
+Duplicate values-um NULL values-um allow pannadhu.
+Oru table-ku oru Primary Key dhaan irukkum.
+
+</div>
+
+<div class="query">
+CREATE TABLE employees
+(
+ emp_id NUMBER PRIMARY KEY,
+ emp_name VARCHAR2(50)
+);
+</div>
+
+<div class="output">
+Output
+
+Table Created.
+</div>
+
+<hr>
+
+<h2>Question 5: What is FOREIGN KEY Constraint?</h2>
+
+<div class="answer">
+<b>Answer</b><br><br>
+
+FOREIGN KEY Constraint na rendu tables-kulla relationship create panna use pannuvom.
+Parent table-la irukkura Primary Key-ah reference pannum.
+Invalid reference values insert panna allow pannadhu.
+
+</div>
+
+<div class="query">
+CREATE TABLE employees
+(
+ emp_id NUMBER PRIMARY KEY,
+ dept_id NUMBER,
+ CONSTRAINT fk_dept
+ FOREIGN KEY(dept_id)
+ REFERENCES departments(dept_id)
+);
+</div>
+
+<div class="output">
+Output
+
+Table Created.
+</div>
+
+<hr>
+
+<h2>Question 6: What is CHECK Constraint?</h2>
+
+<div class="answer">
+<b>Answer</b><br><br>
+
+CHECK Constraint na specific condition satisfy aana values mattum allow pannum.
+
+</div>
+
+<div class="query">
+CREATE TABLE employees
+(
+ age NUMBER CHECK(age >= 18)
+);
+</div>
+
+<div class="output">
+Output
+
+Table Created.
+</div>
+
+<hr>
+
+<h2>Question 7: What is DEFAULT Constraint?</h2>
+
+<div class="answer">
+<b>Answer</b><br><br>
+
+DEFAULT Constraint na user value kudukkala-na automatic-ah default value assign pannum.
+
+</div>
+
+<div class="query">
+CREATE TABLE employees
+(
+ status VARCHAR2(20) DEFAULT 'ACTIVE'
+);
+</div>
+
+<div class="output">
+Output
+
+Table Created.
+</div>
+
+<hr>
+
+<h2>Question 8: What are the Rules of Constraints?</h2>
+
+<div class="summary">
+
+<b>Answer</b>
+
+<ol>
+<li>NOT NULL → NULL values allow pannadhu.</li>
+<li>UNIQUE → Duplicate values allow pannadhu.</li>
+<li>PRIMARY KEY → Duplicate &amp; NULL values allow pannadhu.</li>
+<li>FOREIGN KEY → Parent table Primary Key-ah reference pannum.</li>
+<li>CHECK → Condition satisfy aana values mattum allow pannum.</li>
+<li>DEFAULT → Value kudukkala-na default value assign pannum.</li>
+</ol>
+
+</div>
+
+<hr>
+
+<h2>Easy Remember</h2>
+
+<div class="remember">
+
+<b>NOT NULL</b><br>
+NULL Allow Illa
+
+<br><br>
+
+<b>UNIQUE</b><br>
+Duplicate Allow Illa
+
+<br><br>
+
+<b>PRIMARY KEY</b><br>
+Unique + NULL Illa
+
+<br><br>
+
+<b>FOREIGN KEY</b><br>
+Table Relationship
+
+<br><br>
+
+<b>CHECK</b><br>
+Condition Check
+
+<br><br>
+
+<b>DEFAULT</b><br>
+Automatic Default Value
+
+</div>
+
+<hr>
+
+<h2>Interview One-Line Answer</h2>
+
+<div class="interview">
+
+Constraints na database-la data accuracy, validity, consistency maintain panna use pannuvom.
+Common Constraints are <b>NOT NULL, UNIQUE, PRIMARY KEY, FOREIGN KEY, CHECK, and DEFAULT.</b>
+
+</div>
+
+</div>
+
+</body>
+</html>

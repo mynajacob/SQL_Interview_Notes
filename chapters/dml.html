@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SQL DML (Data Manipulation Language)</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Arial, Helvetica, sans-serif;
+    background:#f4f6f9;
+    padding:30px;
+}
+
+.container{
+    max-width:950px;
+    margin:auto;
+    background:#ffffff;
+    padding:30px;
+    border-radius:10px;
+    box-shadow:0 0 12px rgba(0,0,0,0.15);
+}
+
+h1{
+    text-align:center;
+    color:#0d47a1;
+    border-bottom:3px solid #0d47a1;
+    padding-bottom:10px;
+    margin-bottom:30px;
+}
+
+h2{
+    color:#1565c0;
+    margin-top:35px;
+    margin-bottom:10px;
+}
+
+h3{
+    color:#2e7d32;
+    margin-top:20px;
+}
+
+.answer{
+    background:#e8f5e9;
+    border-left:5px solid #2e7d32;
+    padding:15px;
+    line-height:1.8;
+    margin-top:10px;
+}
+
+.query{
+    background:#263238;
+    color:#ffffff;
+    padding:15px;
+    border-radius:5px;
+    margin-top:15px;
+    font-family:Consolas, monospace;
+    white-space:pre-wrap;
+}
+
+.output{
+    background:#fff8e1;
+    border-left:5px solid #ff9800;
+    padding:15px;
+    margin-top:15px;
+    font-family:Consolas, monospace;
+    white-space:pre-wrap;
+}
+
+.interview{
+    background:#f3e5f5;
+    border-left:5px solid #8e24aa;
+    padding:18px;
+    margin-top:20px;
+    line-height:1.8;
+}
+
+ul{
+    margin-left:25px;
+    margin-top:15px;
+    line-height:1.8;
+}
+
+hr{
+    margin:35px 0;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>SQL DML (Data Manipulation Language)</h1>
+
+<h2>Question 1: What is DML?</h2>
+
+<div class="answer">
+
+<b>Answer</b><br><br>
+
+DML (Data Manipulation Language) na table-la irukkura data-ah
+insert, update, delete, retrieve panna use pannuvom.
+
+DML commands-ku <b>COMMIT</b> illa-na <b>ROLLBACK</b> panna mudiyum.
+
+</div>
+
+<h3>DML Commands</h3>
+
+<ul>
+<li>INSERT</li>
+<li>UPDATE</li>
+<li>DELETE</li>
+<li>SELECT</li>
+</ul>
+
+<hr>
+
+<h2>Question 2: What is INSERT?</h2>
+
+<div class="answer">
+
+<b>Answer</b><br><br>
+
+INSERT command na new records insert panna use pannuvom.
+
+</div>
+
+<div class="query">
+INSERT INTO employees
+VALUES(101,'Ram',50000);
+</div>
+
+<div class="output">
+Output
+
+1 Row Inserted.
+</div>
+
+<hr>
+
+<h2>Question 3: What is UPDATE?</h2>
+
+<div class="answer">
+
+<b>Answer</b><br><br>
+
+UPDATE command na existing records update panna use pannuvom.
+
+</div>
+
+<div class="query">
+UPDATE employees
+SET salary = 60000
+WHERE emp_id = 101;
+</div>
+
+<div class="output">
+Output
+
+1 Row Updated.
+</div>
+
+<hr>
+
+<h2>Question 4: What is DELETE?</h2>
+
+<div class="answer">
+
+<b>Answer</b><br><br>
+
+DELETE command na records delete panna use pannuvom.
+
+</div>
+
+<div class="query">
+DELETE FROM employees
+WHERE emp_id = 101;
+</div>
+
+<div class="output">
+Output
+
+1 Row Deleted.
+</div>
+
+<hr>
+
+<h2>Question 5: What is SELECT?</h2>
+
+<div class="answer">
+
+<b>Answer</b><br><br>
+
+SELECT command na database-la irukkura data retrieve panna use pannuvom.
+
+</div>
+
+<div class="query">
+SELECT *
+FROM employees;
+</div>
+
+<div class="output">
+Output
+
+Employee Records Displayed.
+</div>
+
+<hr>
+
+<h2>Interview One-Line Answer</h2>
+
+<div class="interview">
+
+DML na table-la irukkura data-ah manipulate panna use pannuvom.
+
+<b>INSERT, UPDATE, DELETE, SELECT</b> are DML commands.
+
+</div>
+
+</div>
+
+</body>
+</html>

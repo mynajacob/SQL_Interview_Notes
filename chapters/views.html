@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SQL Views</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Arial, Helvetica, sans-serif;
+    background:#f4f6f9;
+    padding:30px;
+}
+
+.container{
+    max-width:950px;
+    margin:auto;
+    background:#ffffff;
+    padding:30px;
+    border-radius:10px;
+    box-shadow:0 0 12px rgba(0,0,0,.15);
+}
+
+h1{
+    text-align:center;
+    color:#0d47a1;
+    border-bottom:3px solid #0d47a1;
+    padding-bottom:10px;
+    margin-bottom:30px;
+}
+
+h2{
+    color:#1565c0;
+    margin-top:35px;
+    margin-bottom:10px;
+}
+
+h3{
+    color:#2e7d32;
+    margin-top:20px;
+}
+
+.answer{
+    background:#e8f5e9;
+    border-left:5px solid #2e7d32;
+    padding:15px;
+    line-height:1.8;
+    margin-top:10px;
+}
+
+.query{
+    background:#263238;
+    color:#ffffff;
+    padding:15px;
+    border-radius:5px;
+    margin-top:15px;
+    font-family:Consolas, monospace;
+    white-space:pre-wrap;
+}
+
+.output{
+    background:#fff8e1;
+    border-left:5px solid #ff9800;
+    padding:15px;
+    margin-top:15px;
+    font-family:Consolas, monospace;
+    white-space:pre-wrap;
+}
+
+.summary{
+    background:#e3f2fd;
+    border-left:5px solid #1976d2;
+    padding:18px;
+    margin-top:20px;
+    line-height:1.8;
+}
+
+.interview{
+    background:#f3e5f5;
+    border-left:5px solid #8e24aa;
+    padding:18px;
+    margin-top:20px;
+    line-height:1.8;
+}
+
+ul{
+    margin-left:25px;
+    margin-top:15px;
+    line-height:1.8;
+}
+
+ol{
+    margin-left:25px;
+    margin-top:15px;
+    line-height:1.8;
+}
+
+hr{
+    margin:35px 0;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>SQL VIEWS</h1>
+
+<h2>Question 1: What is a View?</h2>
+
+<div class="answer">
+<b>Answer</b><br><br>
+
+View na table-la irukkura data-va store pannadhu.
+Oru SQL Query result-ah Virtual Table maari create pannuvom.
+View-ku thaniya data irukkadhu.
+Original table-la irukkura data dhaan display pannum.
+
+</div>
+
+<div class="query">
+CREATE VIEW emp_view AS
+SELECT emp_id,
+       emp_name,
+       salary
+FROM employees;
+</div>
+
+<div class="output">
+Output
+
+View Created.
+</div>
+
+<h3>Types of Views</h3>
+
+<ul>
+<li>Simple View</li>
+<li>Complex View</li>
+</ul>
+
+<hr>
+
+<h2>Question 2: What is a Simple View?</h2>
+
+<div class="answer">
+<b>Answer</b><br><br>
+
+Simple View na oru table use panni create pannuvom.
+Generally Group Functions use panna maatom.
+DML operations (INSERT, UPDATE, DELETE) perform panna mudiyum.
+
+</div>
+
+<div class="query">
+CREATE VIEW emp_view AS
+SELECT emp_id,
+       emp_name
+FROM employees;
+</div>
+
+<div class="output">
+Output
+
+View Created.
+</div>
+
+<hr>
+
+<h2>Question 3: What is a Complex View?</h2>
+
+<div class="answer">
+<b>Answer</b><br><br>
+
+Complex View na rendu illa adhuku mela tables use pannuvom.
+Group Functions, Joins, Aggregate Functions use pannalam.
+Mostly DML operations perform panna mudiyadhu.
+
+</div>
+
+<div class="query">
+CREATE VIEW emp_dept_view AS
+SELECT e.emp_name,
+       d.department_name
+FROM employees e
+JOIN departments d
+ON e.department_id = d.department_id;
+</div>
+
+<div class="output">
+Output
+
+View Created.
+</div>
+
+<hr>
+
+<h2>Question 4: How to Display Data from a View?</h2>
+
+<div class="answer">
+<b>Answer</b><br><br>
+
+View create pannina apram normal table maari SELECT use pannalam.
+
+</div>
+
+<div class="query">
+SELECT *
+FROM emp_view;
+</div>
+
+<div class="output">
+Output
+
+EMP_ID   EMP_NAME
+------   --------
+101      Ram
+102      John
+</div>
+
+<hr>
+
+<h2>Question 5: How to Delete a View?</h2>
+
+<div class="answer">
+<b>Answer</b><br><br>
+
+DROP VIEW command use panni View delete pannuvom.
+
+</div>
+
+<div class="query">
+DROP VIEW emp_view;
+</div>
+
+<div class="output">
+Output
+
+View Dropped.
+</div>
+
+<hr>
+
+<h2>Advantages of View</h2>
+
+<div class="summary">
+
+<ol>
+<li>Security improve pannum.</li>
+<li>Complex Query-ah simple pannum.</li>
+<li>Data hide panna help pannum.</li>
+<li>Reusable Query.</li>
+</ol>
+
+</div>
+
+<hr>
+
+<h2>Interview One-Line Answer</h2>
+
+<div class="interview">
+
+View na SQL Query result-ah <b>Virtual Table</b> maari create pannuvom.
+View-la data store aagadhu.
+Original table data dhaan display pannum.
+
+</div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SQL Loader (SQL*Loader)</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Arial,Helvetica,sans-serif;
+    background:#f4f6f9;
+    padding:30px;
+}
+
+.container{
+    max-width:1000px;
+    margin:auto;
+    background:#ffffff;
+    padding:30px;
+    border-radius:10px;
+    box-shadow:0 0 12px rgba(0,0,0,.15);
+}
+
+h1{
+    text-align:center;
+    color:#0d47a1;
+    border-bottom:3px solid #0d47a1;
+    padding-bottom:10px;
+    margin-bottom:30px;
+}
+
+h2{
+    color:#1565c0;
+    margin-top:35px;
+    margin-bottom:10px;
+}
+
+h3{
+    color:#2e7d32;
+    margin-top:20px;
+}
+
+.answer{
+    background:#e8f5e9;
+    border-left:5px solid #2e7d32;
+    padding:15px;
+    line-height:1.8;
+    margin-top:10px;
+}
+
+.query{
+    background:#263238;
+    color:#ffffff;
+    padding:15px;
+    border-radius:5px;
+    margin-top:15px;
+    font-family:Consolas,monospace;
+    white-space:pre-wrap;
+}
+
+.output{
+    background:#fff8e1;
+    border-left:5px solid #ff9800;
+    padding:15px;
+    margin-top:15px;
+    font-family:Consolas,monospace;
+    white-space:pre-wrap;
+}
+
+.summary{
+    background:#e3f2fd;
+    border-left:5px solid #1976d2;
+    padding:18px;
+    margin-top:20px;
+    line-height:1.8;
+}
+
+.remember{
+    background:#ede7f6;
+    border-left:5px solid #673ab7;
+    padding:18px;
+    margin-top:20px;
+    line-height:1.8;
+}
+
+.interview{
+    background:#f3e5f5;
+    border-left:5px solid #8e24aa;
+    padding:18px;
+    margin-top:20px;
+    line-height:1.8;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:15px;
+}
+
+table,th,td{
+    border:1px solid #999;
+}
+
+th{
+    background:#1976d2;
+    color:#fff;
+    padding:10px;
+}
+
+td{
+    padding:10px;
+}
+
+ul,ol{
+    margin-left:25px;
+    margin-top:15px;
+    line-height:1.8;
+}
+
+hr{
+    margin:35px 0;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>SQL LOADER (SQL*Loader)</h1>
+
+<h2>Question 1: What is SQL Loader?</h2>
+
+<div class="answer">
+
+<b>Answer</b><br><br>
+
+SQL Loader (SQL*Loader) na Oracle Utility.
+External files-lendhu Oracle Database-ku bulk data load panna use pannuvom.
+CSV, TXT, DAT files load panna use pannuvom.
+
+</div>
+
+<h3>Types of Loading</h3>
+
+<ul>
+<li>Conventional Path Load</li>
+<li>Direct Path Load</li>
+</ul>
+
+<hr>
+
+<h2>Question 2: What is Conventional Path Load?</h2>
+
+<div class="answer">
+
+Conventional Path Load na SQL INSERT statements use panni data load pannum.
+Constraints, Triggers follow pannum.
+
+</div>
+
+<div class="query">
+sqlldr userid=scott/tiger
+control=emp.ctl
+</div>
+
+<div class="output">
+Commit Point Reached.
+</div>
+
+<hr>
+
+<h2>Question 3: What is Direct Path Load?</h2>
+
+<div class="answer">
+
+Direct Path Load na data direct-ah database files-ku load pannum.
+Conventional Load vida fast-ah irukkum.
+
+</div>
+
+<div class="query">
+sqlldr userid=scott/tiger
+control=emp.ctl
+DIRECT=TRUE
+</div>
+
+<div class="output">
+Data Successfully Loaded.
+</div>
+
+<hr>
+
+<h2>Question 4: What is a Control File?</h2>
+
+<div class="answer">
+
+Control File (.CTL) na source file structure define pannum.
+Data eppadi table-la load aaganum-nu specify pannuvom.
+
+</div>
+
+<div class="query">
+LOAD DATA
+INFILE 'emp.csv'
+INTO TABLE employees
+FIELDS TERMINATED BY ','
+(
+emp_id,
+emp_name,
+salary
+)
+</div>
+
+<div class="output">
+Control File Created.
+</div>
+
+<hr>
+
+<h2>Advantages of SQL Loader</h2>
+
+<div class="summary">
+
+<ol>
+<li>Bulk Data Load.</li>
+<li>Fast Loading.</li>
+<li>Supports CSV, TXT and DAT files.</li>
+<li>Handles Large Files.</li>
+<li>Built-in Oracle Utility.</li>
+</ol>
+
+</div>
+
+<hr>
+
+<h2>Easy Remember</h2>
+
+<div class="remember">
+
+<b>Conventional Path</b><br>
+Uses INSERT Statements
+
+<br><br>
+
+<b>Direct Path</b><br>
+Loads Data Directly
+
+<br><br>
+
+<b>Control File (.CTL)</b><br>
+Defines File Structure
+
+</div>
+
+<hr>
+
+<h2>Interview One-Line Answer</h2>
+
+<div class="interview">
+
+SQL Loader (SQL*Loader) na Oracle Utility.
+External CSV, TXT, DAT files-lendhu Oracle Database-ku bulk data load panna use pannuvom.
+
+</div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SQL INDEX</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Arial,Helvetica,sans-serif;
+    background:#f4f6f9;
+    padding:30px;
+}
+
+.container{
+    max-width:1000px;
+    margin:auto;
+    background:#fff;
+    padding:30px;
+    border-radius:10px;
+    box-shadow:0 0 12px rgba(0,0,0,.15);
+}
+
+h1{
+    text-align:center;
+    color:#0d47a1;
+    border-bottom:3px solid #0d47a1;
+    padding-bottom:10px;
+    margin-bottom:30px;
+}
+
+h2{
+    color:#1565c0;
+    margin-top:35px;
+    margin-bottom:10px;
+}
+
+h3{
+    color:#2e7d32;
+    margin-top:20px;
+}
+
+.answer{
+    background:#e8f5e9;
+    border-left:5px solid #2e7d32;
+    padding:15px;
+    line-height:1.8;
+    margin-top:10px;
+}
+
+.query{
+    background:#263238;
+    color:#fff;
+    padding:15px;
+    border-radius:5px;
+    margin-top:15px;
+    font-family:Consolas,monospace;
+    white-space:pre-wrap;
+}
+
+.output{
+    background:#fff8e1;
+    border-left:5px solid #ff9800;
+    padding:15px;
+    margin-top:15px;
+    font-family:Consolas,monospace;
+    white-space:pre-wrap;
+}
+
+.summary{
+    background:#e3f2fd;
+    border-left:5px solid #1976d2;
+    padding:18px;
+    margin-top:20px;
+    line-height:1.8;
+}
+
+.remember{
+    background:#ede7f6;
+    border-left:5px solid #673ab7;
+    padding:18px;
+    margin-top:20px;
+    line-height:1.8;
+}
+
+.interview{
+    background:#f3e5f5;
+    border-left:5px solid #8e24aa;
+    padding:18px;
+    margin-top:20px;
+    line-height:1.8;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:15px;
+}
+
+table,th,td{
+    border:1px solid #999;
+}
+
+th{
+    background:#1976d2;
+    color:white;
+    padding:10px;
+}
+
+td{
+    padding:10px;
+}
+
+ul,ol{
+    margin-left:25px;
+    margin-top:15px;
+    line-height:1.8;
+}
+
+hr{
+    margin:35px 0;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>SQL INDEX</h1>
+
+<h2>Question 1: What is an Index?</h2>
+
+<div class="answer">
+
+<b>Answer</b><br><br>
+
+Index na Oracle Database Object.
+Table-la data fast-ah search panna use pannuvom.
+Book Index maari work pannum.
+Index use pannina SELECT query performance improve aagum.
+Aana INSERT, UPDATE, DELETE operations konjam slow aagalam because Index-um update aaganum.
+
+</div>
+
+<div class="query">
+CREATE INDEX emp_idx
+ON employees(emp_name);
+</div>
+
+<div class="output">
+Output
+
+Index Created.
+</div>
+
+<h3>Types of Indexes</h3>
+
+<ul>
+<li>Single Column Index</li>
+<li>Composite Index</li>
+<li>Unique Index</li>
+<li>Bitmap Index</li>
+<li>Function-Based Index</li>
+</ul>
+
+<hr>
+
+<h2>Question 2: What is a Single Column Index?</h2>
+
+<div class="answer">
+
+Single Column Index na oru column mela create pannuvom.
+Andha column base panni search pannumbodhu performance improve aagum.
+
+</div>
+
+<div class="query">
+CREATE INDEX emp_idx
+ON employees(emp_name);
+</div>
+
+<div class="output">
+Output
+
+Index Created.
+</div>
+
+<div class="query">
+SELECT *
+FROM employees
+WHERE emp_name='Ram';
+</div>
+
+<div class="output">
+EMP_ID   EMP_NAME   SALARY
+------   --------   ------
+101      Ram        50000
+</div>
+
+<hr>
+
+<h2>Question 3: What is a Composite Index?</h2>
+
+<div class="answer">
+
+Composite Index na rendu illa adhuku mela columns mela create pannuvom.
+Multiple columns use pannura queries-ku use pannuvom.
+
+</div>
+
+<div class="query">
+CREATE INDEX emp_comp_idx
+ON employees(department_id, salary);
+</div>
+
+<div class="output">
+Output
+
+Index Created.
+</div>
+
+<div class="query">
+SELECT *
+FROM employees
+WHERE department_id=10
+AND salary=50000;
+</div>
+
+<div class="output">
+EMP_ID   EMP_NAME   DEPARTMENT_ID   SALARY
+------   --------   -------------   ------
+101      Ram        10              50000
+</div>
+
+<hr>
+
+<h2>Question 4: What is a Unique Index?</h2>
+
+<div class="answer">
+
+Unique Index na duplicate values allow pannadhu.
+Ovvoru value-um unique-ah irukkanum.
+
+</div>
+
+<div class="query">
+CREATE UNIQUE INDEX email_idx
+ON employees(email);
+</div>
+
+<div class="output">
+Output
+
+Unique Index Created.
+</div>
+
+<div class="output">
+EMAIL
+-----------------------
+ram@gmail.com
+john@gmail.com
+
+Duplicate Email Insert panna Error varum.
+</div>
+
+<hr>
+
+<h2>Question 5: What is a Bitmap Index?</h2>
+
+<div class="answer">
+
+Bitmap Index na low cardinality columns-ku use pannuvom.
+Few distinct values irukkura columns-ku use pannuvom.
+
+Examples:
+Gender,
+Status,
+Department.
+
+Mostly Data Warehouse projects-la use pannuvom.
+
+</div>
+
+<div class="query">
+CREATE BITMAP INDEX gender_idx
+ON employees(gender);
+</div>
+
+<div class="output">
+Output
+
+Bitmap Index Created.
+</div>
+
+<hr>
+
+<h2>Question 6: What is a Function-Based Index?</h2>
+
+<div class="answer">
+
+Function-Based Index na column mela function apply pannitu index create pannuvom.
+Function use pannura queries fast-ah execute aagum.
+
+</div>
+
+<div class="query">
+CREATE INDEX upper_name_idx
+ON employees(UPPER(emp_name));
+</div>
+
+<div class="output">
+Output
+
+Index Created.
+</div>
+
+<div class="query">
+SELECT *
+FROM employees
+WHERE UPPER(emp_name)='RAM';
+</div>
+
+<div class="output">
+EMP_ID   EMP_NAME
+------   --------
+101      Ram
+</div>
+
+<hr>
+
+<h2>Question 7: Why do we use an Index?</h2>
+
+<div class="summary">
+
+<ol>
+<li>SELECT Query Performance improve pannum.</li>
+<li>Search operation fast aagum.</li>
+<li>Large tables-la data retrieve panna easy.</li>
+<li>Sorting &amp; Filtering fast aagum.</li>
+<li>Full Table Scan avoid pannalam.</li>
+</ol>
+
+</div>
+
+<hr>
+
+<h2>Question 8: How do you Drop an Index?</h2>
+
+<div class="answer">
+
+DROP INDEX command use panni Index delete pannuvom.
+
+</div>
+
+<div class="query">
+DROP INDEX emp_idx;
+</div>
+
+<div class="output">
+Output
+
+Index Dropped.
+</div>
+
+<hr>
+
+<h2>Advantages of Index</h2>
+
+<div class="summary">
+
+<ol>
+<li>Query execution fast aagum.</li>
+<li>Search speed improve pannum.</li>
+<li>Large tables-ku useful.</li>
+<li>Full Table Scan reduce pannum.</li>
+<li>Performance improve pannum.</li>
+</ol>
+
+</div>
+
+<hr>
+
+<h2>Disadvantages of Index</h2>
+
+<div class="summary">
+
+<ol>
+<li>Extra Storage edukkum.</li>
+<li>INSERT operation slow aagum.</li>
+<li>UPDATE operation slow aagum.</li>
+<li>DELETE operation slow aagum.</li>
+<li>Maintenance cost increase aagum.</li>
+</ol>
+
+</div>
+
+<hr>
+
+<h2>Easy Remember</h2>
+
+<div class="remember">
+
+<b>Single Column Index</b><br>
+One Column
+
+<br><br>
+
+<b>Composite Index</b><br>
+Multiple Columns
+
+<br><br>
+
+<b>Unique Index</b><br>
+No Duplicate Values
+
+<br><br>
+
+<b>Bitmap Index</b><br>
+Low Cardinality Columns
+
+<br><br>
+
+<b>Function-Based Index</b><br>
+Function Apply Panni Index
+
+</div>
+
+<hr>
+
+<h2>Interview One-Line Answer</h2>
+
+<div class="interview">
+
+Index na Oracle Database Object.
+Table-la data fast-ah search panna use pannuvom.
+SELECT query performance improve pannum.
+
+<br><br>
+
+<b>Common Types:</b>
+
+<ul>
+<li>Single Column Index</li>
+<li>Composite Index</li>
+<li>Unique Index</li>
+<li>Bitmap Index</li>
+<li>Function-Based Index</li>
+</ul>
+
+</div>
+
+</div>
+
+</body>
+</html>

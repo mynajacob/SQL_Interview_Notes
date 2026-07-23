@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SQL Single Row Functions</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Arial,Helvetica,sans-serif;
+    background:#f4f6f9;
+    padding:30px;
+}
+
+.container{
+    max-width:1100px;
+    margin:auto;
+    background:#fff;
+    padding:30px;
+    border-radius:10px;
+    box-shadow:0 0 12px rgba(0,0,0,.15);
+}
+
+h1{
+    text-align:center;
+    color:#0d47a1;
+    border-bottom:3px solid #0d47a1;
+    padding-bottom:10px;
+    margin-bottom:30px;
+}
+
+h2{
+    color:#1565c0;
+    margin-top:35px;
+    margin-bottom:10px;
+}
+
+h3{
+    color:#2e7d32;
+    margin-top:30px;
+}
+
+.answer{
+    background:#e8f5e9;
+    border-left:5px solid #2e7d32;
+    padding:15px;
+    margin-top:10px;
+    line-height:1.8;
+}
+
+.query{
+    background:#263238;
+    color:#fff;
+    padding:15px;
+    margin-top:15px;
+    border-radius:5px;
+    font-family:Consolas,monospace;
+    white-space:pre-wrap;
+}
+
+.output{
+    background:#fff8e1;
+    border-left:5px solid #ff9800;
+    padding:15px;
+    margin-top:15px;
+    font-family:Consolas,monospace;
+    white-space:pre-wrap;
+}
+
+.summary{
+    background:#e3f2fd;
+    border-left:5px solid #1976d2;
+    padding:18px;
+    margin-top:20px;
+    line-height:1.8;
+}
+
+.function{
+    margin-top:35px;
+    padding-bottom:20px;
+    border-bottom:1px solid #ddd;
+}
+
+ul{
+    margin-left:25px;
+    line-height:1.8;
+}
+
+hr{
+    margin:35px 0;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>SQL SINGLE ROW FUNCTION</h1>
+
+<h2>Question 1: What is a Single Row Function?</h2>
+
+<div class="answer">
+
+<b>Answer</b><br><br>
+
+Single Row Function na oru row-ku oru result return pannum.
+Ovvoru row-um individually process pannum.
+SELECT statement-la adhigama use pannuvom.
+
+</div>
+
+<div class="query">
+SELECT UPPER('oracle')
+FROM dual;
+</div>
+
+<div class="output">
+ORACLE
+</div>
+
+<div class="summary">
+
+<b>There are 5 Types of Single Row Functions.</b>
+
+<ul>
+<li>Character Functions</li>
+<li>Number Functions</li>
+<li>Date Functions</li>
+<li>Conversion Functions</li>
+<li>General Functions</li>
+</ul>
+
+</div>
+
+<hr>
+
+<h2>1. CHARACTER FUNCTIONS</h2>
+
+<div class="answer">
+Character Functions na string (text) values manipulate panna use pannuvom.
+</div>
+
+<div class="function">
+<h3>UPPER()</h3>
+<div class="answer">Small letters-ah CAPITAL letters-ah convert pannum.</div>
+<div class="query">SELECT UPPER('oracle') FROM dual;</div>
+<div class="output">ORACLE</div>
+</div>
+
+<div class="function">
+<h3>LOWER()</h3>
+<div class="answer">CAPITAL letters-ah small letters-ah convert pannum.</div>
+<div class="query">SELECT LOWER('ORACLE') FROM dual;</div>
+<div class="output">oracle</div>
+</div>
+
+<div class="function">
+<h3>INITCAP()</h3>
+<div class="answer">Ovvoru word-oda first letter capital pannum.</div>
+<div class="query">SELECT INITCAP('oracle sql developer') FROM dual;</div>
+<div class="output">Oracle Sql Developer</div>
+</div>
+
+<div class="function">
+<h3>LENGTH()</h3>
+<div class="answer">String length count pannum.</div>
+<div class="query">SELECT LENGTH('ORACLE') FROM dual;</div>
+<div class="output">6</div>
+</div>
+
+<div class="function">
+<h3>SUBSTR()</h3>
+<div class="answer">String-la specific characters retrieve pannum.</div>
+<div class="query">SELECT SUBSTR('ORACLE',2,3) FROM dual;</div>
+<div class="output">RAC</div>
+</div>
+
+<div class="function">
+<h3>INSTR()</h3>
+<div class="answer">Character position return pannum.</div>
+<div class="query">SELECT INSTR('ORACLE','A') FROM dual;</div>
+<div class="output">3</div>
+</div>
+
+<div class="function">
+<h3>CONCAT()</h3>
+<div class="answer">Rendu strings join pannum.</div>
+<div class="query">SELECT CONCAT('Oracle',' SQL') FROM dual;</div>
+<div class="output">Oracle SQL</div>
+</div>
+
+<div class="function">
+<h3>REPLACE()</h3>
+<div class="answer">Existing value replace pannum.</div>
+<div class="query">SELECT REPLACE('ORACLE','A','X') FROM dual;</div>
+<div class="output">ORXCLE</div>
+</div>
+
+<div class="function">
+<h3>TRIM()</h3>
+<div class="answer">Beginning & Ending spaces remove pannum.</div>
+<div class="query">SELECT TRIM(' ORACLE ') FROM dual;</div>
+<div class="output">ORACLE</div>
+</div>
+
+<div class="function">
+<h3>LTRIM()</h3>
+<div class="answer">Left side spaces remove pannum.</div>
+<div class="query">SELECT LTRIM(' ORACLE') FROM dual;</div>
+<div class="output">ORACLE</div>
+</div>
+
+<div class="function">
+<h3>RTRIM()</h3>
+<div class="answer">Right side spaces remove pannum.</div>
+<div class="query">SELECT RTRIM('ORACLE ') FROM dual;</div>
+<div class="output">ORACLE</div>
+</div>
+
+<div class="function">
+<h3>LPAD()</h3>
+<div class="answer">Left side characters add pannum.</div>
+<div class="query">SELECT LPAD('100',5,'0') FROM dual;</div>
+<div class="output">00100</div>
+</div>
+
+<div class="function">
+<h3>RPAD()</h3>
+<div class="answer">Right side characters add pannum.</div>
+<div class="query">SELECT RPAD('100',5,'0') FROM dual;</div>
+<div class="output">10000</div>
+</div>
+
+<hr>
+
+<h2>2. NUMBER FUNCTIONS</h2>
+
+<div class="function">
+<h3>ROUND()</h3>
+<div class="answer">Decimal value nearest rounded value-ku convert pannum.</div>
+<div class="query">SELECT ROUND(125.678,2) FROM dual;</div>
+<div class="output">125.68</div>
+</div>
+
+<div class="function">
+<h3>TRUNC()</h3>
+<div class="answer">Decimal digits remove pannum. Round pannaadhu.</div>
+<div class="query">SELECT TRUNC(125.678,2) FROM dual;</div>
+<div class="output">125.67</div>
+</div>
+
+<div class="function">
+<h3>MOD()</h3>
+<div class="answer">Division remainder return pannum.</div>
+<div class="query">SELECT MOD(10,3) FROM dual;</div>
+<div class="output">1</div>
+</div>
+
+<div class="function">
+<h3>CEIL()</h3>
+<div class="answer">Next highest integer return pannum.</div>
+<div class="query">SELECT CEIL(10.2) FROM dual;</div>
+<div class="output">11</div>
+</div>
+
+<div class="function">
+<h3>FLOOR()</h3>
+<div class="answer">Previous lowest integer return pannum.</div>
+<div class="query">SELECT FLOOR(10.9) FROM dual;</div>
+<div class="output">10</div>
+</div>
+
+<div class="function">
+<h3>ABS()</h3>
+<div class="answer">Negative value positive value-ah convert pannum.</div>
+<div class="query">SELECT ABS(-100) FROM dual;</div>
+<div class="output">100</div>
+</div>
+
+<div class="function">
+<h3>POWER()</h3>
+<div class="answer">Power value calculate pannum.</div>
+<div class="query">SELECT POWER(2,3) FROM dual;</div>
+<div class="output">8</div>
+</div>
+
+<div class="function">
+<h3>SQRT()</h3>
+<div class="answer">Square root value return pannum.</div>
+<div class="query">SELECT SQRT(25) FROM dual;</div>
+<div class="output">5</div>
+</div>
+
+<hr>
+
+<h2>3. DATE FUNCTIONS</h2>
+
+<div class="function">
+<h3>SYSDATE</h3>
+<div class="answer">Current system date and time return pannum.</div>
+<div class="query">SELECT SYSDATE FROM dual;</div>
+<div class="output">22-JUL-26</div>
+</div>
+
+<div class="function">
+<h3>CURRENT_DATE</h3>
+<div class="answer">Current session date return pannum.</div>
+<div class="query">SELECT CURRENT_DATE FROM dual;</div>
+<div class="output">22-JUL-26</div>
+</div>
+
+<div class="function">
+<h3>ADD_MONTHS()</h3>
+<div class="answer">Date-ku months add pannum.</div>
+<div class="query">SELECT ADD_MONTHS(SYSDATE,2) FROM dual;</div>
+<div class="output">22-SEP-26</div>
+</div>
+
+<div class="function">
+<h3>MONTHS_BETWEEN()</h3>
+<div class="answer">Rendu dates-ku idayila months difference return pannum.</div>
+<div class="query">SELECT MONTHS_BETWEEN(DATE '2026-12-22',DATE '2026-07-22') FROM dual;</div>
+<div class="output">5</div>
+</div>
+
+<div class="function">
+<h3>NEXT_DAY()</h3>
+<div class="answer">Next specified weekday return pannum.</div>
+<div class="query">SELECT NEXT_DAY(SYSDATE,'MONDAY') FROM dual;</div>
+<div class="output">27-JUL-26</div>
+</div>
+
+<div class="function">
+<h3>LAST_DAY()</h3>
+<div class="answer">Current month last date return pannum.</div>
+<div class="query">SELECT LAST_DAY(SYSDATE) FROM dual;</div>
+<div class="output">31-JUL-26</div>
+</div>
+
+<div class="function">
+<h3>EXTRACT()</h3>
+<div class="answer">Year, Month, Day extract pannum.</div>
+<div class="query">SELECT EXTRACT(YEAR FROM SYSDATE) FROM dual;</div>
+<div class="output">2026</div>
+</div>
+
+<hr>
+
+<h2>4. CONVERSION FUNCTIONS</h2>
+
+<div class="function">
+<h3>TO_CHAR()</h3>
+<div class="answer">Date/Number Character-ku convert pannum.</div>
+<div class="query">SELECT TO_CHAR(SYSDATE,'DD-MON-YYYY') FROM dual;</div>
+<div class="output">22-JUL-2026</div>
+</div>
+
+<div class="function">
+<h3>TO_DATE()</h3>
+<div class="answer">Character Date-ku convert pannum.</div>
+<div class="query">SELECT TO_DATE('22-07-2026','DD-MM-YYYY') FROM dual;</div>
+<div class="output">22-JUL-26</div>
+</div>
+
+<div class="function">
+<h3>TO_NUMBER()</h3>
+<div class="answer">Character Number-ku convert pannum.</div>
+<div class="query">SELECT TO_NUMBER('5000') FROM dual;</div>
+<div class="output">5000</div>
+</div>
+
+<hr>
+
+<h2>5. GENERAL FUNCTIONS</h2>
+
+<div class="function">
+<h3>NVL()</h3>
+<div class="answer">NULL value-ku replacement value return pannum.</div>
+<div class="query">SELECT NVL(NULL,100) FROM dual;</div>
+<div class="output">100</div>
+</div>
+
+<div class="function">
+<h3>NVL2()</h3>
+<div class="answer">NULL illa-na first result, NULL-na second result return pannum.</div>
+<div class="query">SELECT NVL2('Oracle','YES','NO') FROM dual;</div>
+<div class="output">YES</div>
+</div>
+
+<div class="function">
+<h3>NULLIF()</h3>
+<div class="answer">Rendu values same-na NULL return pannum.</div>
+<div class="query">SELECT NULLIF(100,100) FROM dual;</div>
+<div class="output">NULL</div>
+</div>
+
+<div class="function">
+<h3>COALESCE()</h3>
+<div class="answer">First non-NULL value return pannum.</div>
+<div class="query">SELECT COALESCE(NULL,NULL,500) FROM dual;</div>
+<div class="output">500</div>
+</div>
+
+</div>
+
+</body>
+</html>

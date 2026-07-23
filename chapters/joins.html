@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SQL Joins</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Arial, Helvetica, sans-serif;
+    background:#f4f6f9;
+    padding:30px;
+}
+
+.container{
+    max-width:950px;
+    margin:auto;
+    background:#ffffff;
+    padding:30px;
+    border-radius:10px;
+    box-shadow:0 0 12px rgba(0,0,0,0.15);
+}
+
+h1{
+    text-align:center;
+    color:#0d47a1;
+    border-bottom:3px solid #0d47a1;
+    padding-bottom:10px;
+    margin-bottom:30px;
+}
+
+h2{
+    color:#1565c0;
+    margin-top:35px;
+    margin-bottom:10px;
+}
+
+h3{
+    color:#2e7d32;
+    margin-top:20px;
+}
+
+.answer{
+    background:#e8f5e9;
+    border-left:5px solid #2e7d32;
+    padding:15px;
+    line-height:1.7;
+    margin-top:10px;
+}
+
+.query{
+    background:#263238;
+    color:#ffffff;
+    padding:15px;
+    border-radius:5px;
+    margin-top:15px;
+    font-family:Consolas, monospace;
+    white-space:pre-wrap;
+}
+
+.output{
+    background:#fff8e1;
+    border-left:5px solid #ff9800;
+    padding:15px;
+    margin-top:15px;
+    font-family:Consolas, monospace;
+    white-space:pre-wrap;
+}
+
+.formula{
+    background:#ede7f6;
+    border-left:5px solid #673ab7;
+    padding:15px;
+    margin-top:15px;
+    font-weight:bold;
+}
+
+.summary{
+    background:#e3f2fd;
+    border-left:5px solid #1976d2;
+    padding:18px;
+    margin-top:20px;
+    line-height:1.8;
+}
+
+.interview{
+    background:#f3e5f5;
+    border-left:5px solid #8e24aa;
+    padding:18px;
+    margin-top:20px;
+    line-height:1.8;
+}
+
+ul{
+    margin-left:25px;
+    margin-top:15px;
+    line-height:1.8;
+}
+
+hr{
+    margin:35px 0;
+}
+
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+<h1>SQL JOINS</h1>
+
+<h2>Question 1: What is a Join?</h2>
+
+<div class="answer">
+<b>Answer</b><br><br>
+
+Join na rendu illa adhuku mela tables-la irukkura related data-va combine panni retrieve panna use pannuvom.
+Common column (Primary Key / Foreign Key) base panni data fetch pannuvom.
+
+</div>
+
+<div class="query">
+SELECT e.employee_id,
+       e.employee_name,
+       d.department_name
+FROM employees e
+JOIN departments d
+ON e.department_id = d.department_id;
+</div>
+
+<div class="output">
+Output
+
+EMPLOYEE_ID   EMPLOYEE_NAME   DEPARTMENT_NAME
+-----------   -------------   ---------------
+101           Ram             HR
+102           John            IT
+103           David           Finance
+</div>
+
+<h3>Types of SQL Joins</h3>
+
+<ul>
+<li>Inner Join</li>
+<li>Left Outer Join</li>
+<li>Right Outer Join</li>
+<li>Full Outer Join</li>
+<li>Cross Join</li>
+<li>Self Join</li>
+</ul>
+
+<hr>
+
+<h2>Question 2: What is an Inner Join?</h2>
+
+<div class="answer">
+<b>Answer</b><br><br>
+
+Inner Join na rendu tables-la match aagura records mattum return pannum.
+
+</div>
+
+<div class="query">
+SELECT e.employee_name,
+       d.department_name
+FROM employees e
+INNER JOIN departments d
+ON e.department_id = d.department_id;
+</div>
+
+<div class="output">
+Output
+
+EMPLOYEE_NAME   DEPARTMENT_NAME
+-------------   ---------------
+Ram             HR
+John            IT
+David           Finance
+</div>
+
+<hr>
+
+<h2>Question 3: What is a Left Outer Join?</h2>
+
+<div class="answer">
+<b>Answer</b><br><br>
+
+Left Join na left table-la irukkura ella records-um return pannum.
+Right table-la match aana data varum.
+Match aagala-na NULL return pannum.
+
+</div>
+
+<div class="query">
+SELECT e.employee_name,
+       d.department_name
+FROM employees e
+LEFT JOIN departments d
+ON e.department_id = d.department_id;
+</div>
+
+<div class="output">
+Output
+
+EMPLOYEE_NAME   DEPARTMENT_NAME
+-------------   ---------------
+Ram             HR
+John            IT
+Kumar           NULL
+</div>
+
+<hr>
+
+<h2>Question 4: What is a Right Outer Join?</h2>
+
+<div class="answer">
+<b>Answer</b><br><br>
+
+Right Join na right table-la irukkura ella records-um return pannum.
+Left table-la match aana records varum.
+Match aagala-na NULL return pannum.
+
+</div>
+
+<div class="query">
+SELECT e.employee_name,
+       d.department_name
+FROM employees e
+RIGHT JOIN departments d
+ON e.department_id = d.department_id;
+</div>
+
+<div class="output">
+Output
+
+EMPLOYEE_NAME   DEPARTMENT_NAME
+-------------   ---------------
+Ram             HR
+John            IT
+NULL            Sales
+</div>
+
+<hr>
+
+<h2>Question 5: What is a Full Outer Join?</h2>
+
+<div class="answer">
+<b>Answer</b><br><br>
+
+Full Outer Join na left table-um right table-um irukkura ella records-um return pannum.
+Match aana records join aagum.
+Match aagala-na NULL return pannum.
+
+</div>
+
+<div class="query">
+SELECT e.employee_name,
+       d.department_name
+FROM employees e
+FULL OUTER JOIN departments d
+ON e.department_id = d.department_id;
+</div>
+
+<div class="output">
+Output
+
+EMPLOYEE_NAME   DEPARTMENT_NAME
+-------------   ---------------
+Ram             HR
+John            IT
+Kumar           NULL
+NULL            Sales
+</div>
+
+<hr>
+
+<h2>Question 6: What is a Cross Join?</h2>
+
+<div class="answer">
+<b>Answer</b><br><br>
+
+Cross Join na rendu tables-la irukkura ella rows-um multiply aagi return aagum.
+Idha Cartesian Product nuvum solluvanga.
+
+</div>
+
+<div class="formula">
+Formula
+
+Rows in Table A × Rows in Table B
+</div>
+
+<div class="formula">
+Example
+
+Table A = 3 Rows
+
+Table B = 4 Rows
+
+Output = 12 Rows
+</div>
+
+<div class="query">
+SELECT *
+FROM employees
+CROSS JOIN departments;
+</div>
+
+<div class="output">
+Output
+
+12 Rows Returned
+</div>
+
+<hr>
+
+<h2>Question 7: What is a Self Join?</h2>
+
+<div class="answer">
+<b>Answer</b><br><br>
+
+Self Join na oru table-ah adhe table-oda join pannuvom.
+Mostly Manager-Employee relationship kaaga use pannuvom.
+
+</div>
+
+<div class="query">
+SELECT e.employee_name,
+       m.employee_name AS manager_name
+FROM employees e
+JOIN employees m
+ON e.manager_id = m.employee_id;
+</div>
+
+<div class="output">
+Output
+
+EMPLOYEE_NAME   MANAGER_NAME
+-------------   ------------
+John            Ram
+David           Ram
+Kumar           John
+</div>
+
+<hr>
+
+<h2>Summary</h2>
+
+<div class="summary">
+
+<b>There are 6 Types of SQL Joins:</b>
+
+<ul>
+<li>Inner Join</li>
+<li>Left Outer Join</li>
+<li>Right Outer Join</li>
+<li>Full Outer Join</li>
+<li>Cross Join</li>
+<li>Self Join</li>
+</ul>
+
+</div>
+
+<hr>
+
+<h2>Interview One-Line Answer</h2>
+
+<div class="interview">
+
+Join na rendu illa adhuku mela tables-la irukkura related data-va
+common column (Primary Key / Foreign Key) base panni combine panni
+retrieve panna use pannuvom.
+
+</div>
+
+</div>
+
+</body>
+</html>

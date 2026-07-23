@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SQL Synonym</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Arial, Helvetica, sans-serif;
+    background:#f4f6f9;
+    padding:30px;
+}
+
+.container{
+    max-width:1000px;
+    margin:auto;
+    background:#ffffff;
+    padding:30px;
+    border-radius:10px;
+    box-shadow:0 0 12px rgba(0,0,0,.15);
+}
+
+h1{
+    text-align:center;
+    color:#0d47a1;
+    border-bottom:3px solid #0d47a1;
+    padding-bottom:10px;
+    margin-bottom:30px;
+}
+
+h2{
+    color:#1565c0;
+    margin-top:35px;
+    margin-bottom:10px;
+}
+
+h3{
+    color:#2e7d32;
+    margin-top:20px;
+}
+
+.answer{
+    background:#e8f5e9;
+    border-left:5px solid #2e7d32;
+    padding:15px;
+    line-height:1.8;
+    margin-top:10px;
+}
+
+.query{
+    background:#263238;
+    color:#ffffff;
+    padding:15px;
+    border-radius:5px;
+    margin-top:15px;
+    font-family:Consolas, monospace;
+    white-space:pre-wrap;
+}
+
+.output{
+    background:#fff8e1;
+    border-left:5px solid #ff9800;
+    padding:15px;
+    margin-top:15px;
+    font-family:Consolas, monospace;
+    white-space:pre-wrap;
+}
+
+.summary{
+    background:#e3f2fd;
+    border-left:5px solid #1976d2;
+    padding:18px;
+    margin-top:20px;
+    line-height:1.8;
+}
+
+.remember{
+    background:#ede7f6;
+    border-left:5px solid #673ab7;
+    padding:18px;
+    margin-top:20px;
+    line-height:1.8;
+}
+
+.interview{
+    background:#f3e5f5;
+    border-left:5px solid #8e24aa;
+    padding:18px;
+    margin-top:20px;
+    line-height:1.8;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:15px;
+}
+
+table, th, td{
+    border:1px solid #999;
+}
+
+th{
+    background:#1976d2;
+    color:white;
+    padding:10px;
+}
+
+td{
+    padding:10px;
+}
+
+ul,ol{
+    margin-left:25px;
+    margin-top:15px;
+    line-height:1.8;
+}
+
+hr{
+    margin:35px 0;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>SQL SYNONYM</h1>
+
+<h2>Question 1: What is a Synonym?</h2>
+
+<div class="answer">
+
+<b>Answer</b><br><br>
+
+Synonym na Oracle Database Object.
+Table, View, Sequence, Materialized View, Procedure, Function madhiri database objects-ku
+oru alias (short name) create panna use pannuvom.
+Long object names avoid panna use pannuvom.
+
+</div>
+
+<div class="query">
+CREATE SYNONYM emp
+FOR employees;
+</div>
+
+<div class="output">
+Output
+
+Synonym Created.
+</div>
+
+<h3>Types of Synonyms</h3>
+
+<ul>
+<li>Private Synonym</li>
+<li>Public Synonym</li>
+</ul>
+
+<hr>
+
+<h2>Question 2: What is a Private Synonym?</h2>
+
+<div class="answer">
+
+<b>Answer</b><br><br>
+
+Private Synonym na oru particular user-ku mattum accessible.
+Create panna user mattum use panna mudiyum.
+
+</div>
+
+<div class="query">
+CREATE SYNONYM emp
+FOR employees;
+</div>
+
+<div class="output">
+Output
+
+Synonym Created.
+</div>
+
+<div class="query">
+SELECT *
+FROM emp;
+</div>
+
+<div class="output">
+EMP_ID   EMP_NAME   SALARY
+------   --------   ------
+101      Ram        50000
+102      John       60000
+</div>
+
+<hr>
+
+<h2>Question 3: What is a Public Synonym?</h2>
+
+<div class="answer">
+
+<b>Answer</b><br><br>
+
+Public Synonym na ella users-um access panna mudiyum.
+DBA privilege irundha dhaan create panna mudiyum.
+
+</div>
+
+<div class="query">
+CREATE PUBLIC SYNONYM emp
+FOR employees;
+</div>
+
+<div class="output">
+Output
+
+Public Synonym Created.
+</div>
+
+<div class="query">
+SELECT *
+FROM emp;
+</div>
+
+<div class="output">
+EMP_ID   EMP_NAME   SALARY
+------   --------   ------
+101      Ram        50000
+102      John       60000
+</div>
+
+<hr>
+
+<h2>Question 4: Why do we use Synonym?</h2>
+
+<div class="answer">
+
+<b>Advantages</b>
+
+<ol>
+<li>Long object names avoid pannalam.</li>
+<li>Easy-ah object access panna mudiyum.</li>
+<li>SQL Query simple aagum.</li>
+<li>Security improve pannalam.</li>
+<li>Object location hide pannalam.</li>
+</ol>
+
+</div>
+
+<div class="query">
+-- Without Synonym
+
+SELECT *
+FROM hr.employees;
+
+-- With Synonym
+
+SELECT *
+FROM emp;
+</div>
+
+<div class="output">
+Output
+
+Employee Records Displayed.
+</div>
+
+<hr>
+
+<h2>Question 5: How do you Drop a Synonym?</h2>
+
+<div class="answer">
+
+DROP SYNONYM command use panni Synonym delete pannuvom.
+
+</div>
+
+<div class="query">
+DROP SYNONYM emp;
+</div>
+
+<div class="output">
+Output
+
+Synonym Dropped.
+</div>
+
+<hr>
+
+<h2>Question 6: How do you Drop a Public Synonym?</h2>
+
+<div class="answer">
+
+DROP PUBLIC SYNONYM command use pannuvom.
+
+</div>
+
+<div class="query">
+DROP PUBLIC SYNONYM emp;
+</div>
+
+<div class="output">
+Output
+
+Public Synonym Dropped.
+</div>
+
+<hr>
+
+<h2>Difference Between Private Synonym & Public Synonym</h2>
+
+<div class="summary">
+
+<table>
+
+<tr>
+<th>Private Synonym</th>
+<th>Public Synonym</th>
+</tr>
+
+<tr>
+<td>Accessible only to one user.</td>
+<td>Accessible to all users.</td>
+</tr>
+
+<tr>
+<td>No DBA privilege required.</td>
+<td>DBA privilege required.</td>
+</tr>
+
+</table>
+
+</div>
+
+<hr>
+
+<h2>Advantages of Synonym</h2>
+
+<div class="summary">
+
+<ol>
+<li>Short Name use pannalam.</li>
+<li>Query readability improve aagum.</li>
+<li>Security improve pannum.</li>
+<li>Object owner name hide pannalam.</li>
+<li>Easy maintenance.</li>
+</ol>
+
+</div>
+
+<hr>
+
+<h2>Easy Remember</h2>
+
+<div class="remember">
+
+<b>PRIVATE SYNONYM</b><br>
+One User
+
+<br><br>
+
+<b>PUBLIC SYNONYM</b><br>
+All Users
+
+</div>
+
+<hr>
+
+<h2>Interview One-Line Answer</h2>
+
+<div class="interview">
+
+Synonym na Oracle Database Object.
+Table, View, Sequence, Procedure madhiri database objects-ku
+oru alias (short name) create panna use pannuvom.
+
+<br><br>
+
+<b>Types of Synonym</b>
+
+<ol>
+<li>Private Synonym</li>
+<li>Public Synonym</li>
+</ol>
+
+</div>
+
+</div>
+
+</body>
+</html>
